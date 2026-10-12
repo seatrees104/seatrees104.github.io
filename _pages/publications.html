@@ -1,0 +1,5 @@
+---
+title: Publications
+permalink: /publications/
+---
+<h1>Publications</h1><p class="muted">Research on robust and annotation-efficient medical image analysis.</p>{% assign pubs = site.publications | sort: 'year' | reverse %}{% for pub in pubs %}{% assign this_year = pub.year %}{% if this_year != last_year %}<h2>{{ this_year }}</h2>{% assign last_year = this_year %}{% endif %}{% include publication.html %}{% endfor %}
