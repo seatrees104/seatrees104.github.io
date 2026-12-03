@@ -1,6 +1,7 @@
 ---
 title: Research
 permalink: /research/
+noindex: true
 ---
 # Research
 

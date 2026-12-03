@@ -1,5 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% if page.title and page.title != "Home" %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title><meta name="description" content="{{ site.description | escape }}"><link rel="canonical" href="{{ page.url | absolute_url }}"><link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}"></head>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
 <body><a class="skip" href="#content">Skip to content</a><header class="masthead"><div class="masthead-inner"><a class="brand" href="{{ '/' | relative_url }}">Jiawen Lu</a><nav aria-label="Main navigation">{% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}</nav></div></header>
 <div class="shell"><aside class="profile">
   {% if site.author.photo and site.author.photo != "" %}<img class="portrait" src="{{ site.author.photo | relative_url }}" alt="{{ site.author.name | escape }}">{% endif %}

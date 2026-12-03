@@ -1,5 +1,5 @@
 title: Jiawen Lu
-description: Academic homepage of Jiawen Lu
+description: "Jiawen Lu is a Ph.D. student at Fuzhou University and Fujian Cancer Hospital, working on medical image segmentation, multi-center MRI, domain adaptation and annotation-efficient learning."
 url: https://seatrees104.github.io
 baseurl: ""
 markdown: kramdown
@@ -16,6 +16,7 @@ defaults:
 exclude: [README.md, Gemfile, Gemfile.lock, vendor, scripts]
 author:
   name: Jiawen Lu
+  alternate_names: ["卢嘉文", "Lu Jiawen", "lujiawen"]
   bio: "Ph.D. Student · Fuzhou University & Fujian Cancer Hospital"
   github: https://github.com/seatrees104
   photo: /images/profile.webp
@@ -23,3 +24,8 @@ author:
   # email: ""
   # google_scholar: ""
   # cv: /assets/cv.pdf
+
+# Add the tokens from the webmaster tools' HTML meta tag verification method.
+verification:
+  google: ""
+  bing: ""
