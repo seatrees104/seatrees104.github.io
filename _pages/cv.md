@@ -4,15 +4,21 @@ permalink: /cv/
 ---
 # Curriculum Vitae
 
-## Jiawen Lu
+## Education
 
-Research interests: medical image analysis, multi-center MRI, domain adaptation, annotation-efficient learning, and AI for radiotherapy.
+**Ph.D. in Electronic Information (in progress)**
 
-## Publication
+College of Computer and Data Science, Fuzhou University & Fujian Cancer Hospital
 
-{% for pub in site.publications %}{% include publication.html %}{% endfor %}
+Advisor: Prof. Qiaojuan Guo (Fujian Cancer Hospital)
 
-A downloadable CV and education and employment details will be added when available.
+## Publications
 
-{% if site.author.cv != "" %}<a class="button" href="{{ site.author.cv }}">Download CV</a>{% endif %}
-<!-- TODO: Add verified education, affiliation, employment, and CV PDF. -->
+[View publications]({{ '/publications/' | relative_url }})
+
+## Contact
+
+- [govern119@gmail.com](mailto:govern119@gmail.com)
+- [jiawenlu2026@163.com](mailto:jiawenlu2026@163.com)
+
+{% if site.author.cv and site.author.cv != "" %}<a href="{{ site.author.cv | relative_url }}">Download CV</a>{% endif %}

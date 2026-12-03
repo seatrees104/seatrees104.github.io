@@ -1,5 +1,5 @@
 title: Jiawen Lu
-description: Medical Image Analysis · Multi-center MRI · Domain Adaptation · AI for Radiotherapy
+description: Academic homepage of Jiawen Lu
 url: https://seatrees104.github.io
 baseurl: ""
 markdown: kramdown
@@ -16,11 +16,10 @@ defaults:
 exclude: [README.md, Gemfile, Gemfile.lock, vendor, scripts]
 author:
   name: Jiawen Lu
+  bio: "Ph.D. Student · Fuzhou University & Fujian Cancer Hospital"
   github: https://github.com/seatrees104
-  # TODO: Set verified Google Scholar, ORCID, email, affiliation, and CV URL.
-  scholar: ""
-  orcid: ""
-  email: ""
-  cv: ""
-  # TODO: Add your own photograph at images/profile.jpg, then set photo below.
-  photo: ""
+  photo: /images/profile.webp
+  # photo: /images/profile.jpg
+  # email: ""
+  # google_scholar: ""
+  # cv: /assets/cv.pdf

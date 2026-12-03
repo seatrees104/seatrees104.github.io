@@ -1,1 +1,1 @@
-Add your real photograph as profile.jpg, then set author.photo to /images/profile.jpg in _config.yml. No photograph is required for the site to work.
+Profile photograph: `profile.webp`. Change `author.photo` in `_config.yml` to replace it.

@@ -2,9 +2,20 @@
 title: Home
 permalink: /
 ---
-<p class="eyebrow">Medical image analysis</p><h1>Jiawen Lu</h1><p class="tagline">Medical Image Analysis · Multi-center MRI · Domain Adaptation · AI for Radiotherapy</p>
-<section aria-label="Biography"><p class="intro">I am a researcher working on medical image analysis, with a particular interest in robust and data-efficient learning for multi-center medical image segmentation.</p><p>My research focuses on robust medical image segmentation, multi-center MRI analysis, domain adaptation, source-free adaptation, active learning, and artificial intelligence for radiotherapy.</p></section>
-<section><h2>Research Interests</h2><ul class="interests"><li>Medical Image Segmentation</li><li>Multi-center MRI Analysis</li><li>Domain Adaptation and Source-Free Domain Adaptation</li><li>Active Learning and Annotation-efficient Learning</li><li>AI for Radiotherapy</li><li>Nasopharyngeal Carcinoma MRI Analysis</li></ul><a href="{{ '/research/' | relative_url }}">Explore research themes →</a></section>
-<section><h2>Recent News</h2><p class="news"><span class="year">2026</span> — Our work “Protocol-Manifold Coverage Learning (PMCL): Source-Free Active Adaptation for Multi-Center Nasopharyngeal Carcinoma MRI Segmentation” was accepted by MICCAI 2026. <a href="https://github.com/seatrees104/PMCL2026">Code ↗</a></p></section>
-<section><h2>Selected Publications</h2>{% assign pubs = site.publications | sort: 'year' | reverse %}{% for pub in pubs %}{% if pub.selected %}{% include publication.html %}{% endif %}{% endfor %}<a href="{{ '/publications/' | relative_url }}">All publications →</a></section>
-<section><h2>Selected Projects</h2>{% include project.html %}</section>
+<section aria-labelledby="about">
+  <h1 id="about">About Me</h1>
+  <p>I am a second-year Ph.D. student in Electronic Information at the College of Computer and Data Science, Fuzhou University, jointly trained with Fujian Cancer Hospital, and advised by Prof. Qiaojuan Guo (Fujian Cancer Hospital).</p>
+  <p>My research focuses on medical image segmentation and multi-center MRI analysis, with particular interest in domain adaptation and annotation-efficient learning for radiotherapy and cardiac imaging.</p>
+</section>
+<section>
+  <h2>News</h2>
+  <p class="news"><strong>2026:</strong> Our paper <em>PMCL</em> on source-free active adaptation for multi-center nasopharyngeal carcinoma MRI segmentation was accepted to <strong>MICCAI 2026</strong>.</p>
+  <p class="news"><strong>2026:</strong> Our work <em>GAHN</em> on multi-view cine CMR segmentation appeared at <strong>MICCAI 2026 Workshop (MWM)</strong>.</p>
+</section>
+<section>
+  <h2>Selected Publications</h2>
+  {% assign pubs = site.publications | sort: 'order' %}
+  {% for pub in pubs %}{% if pub.selected %}{% include publication.html %}{% endif %}{% endfor %}
+  {% include author-note.html %}
+  <a href="{{ '/publications/' | relative_url }}">All publications</a>
+</section>
