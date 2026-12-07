@@ -16,7 +16,7 @@ Advisor: Prof. Qiaojuan Guo (Fujian Cancer Hospital)
 
 [View publications]({{ '/publications/' | relative_url }})
 
-## Patent Applications
+## Patent
 
 {% include patents.html %}
 
