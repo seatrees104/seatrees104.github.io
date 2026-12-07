@@ -51,7 +51,7 @@
         {"@type": "CollegeOrUniversity", "name": "Fuzhou University"},
         {"@type": "Hospital", "name": "Fujian Cancer Hospital"}
       ],
-      "knowsAbout": ["Medical image segmentation", "Multi-center MRI analysis", "Domain adaptation", "Annotation-efficient learning", "Radiotherapy", "Cardiac imaging"],
+      "knowsAbout": ["Medical image segmentation", "Multi-center MRI analysis", "Domain adaptation", "Annotation-efficient learning", "Radiotherapy"],
       {% if site.author.photo %}"image": {{ site.author.photo | absolute_url | jsonify }},{% endif %}
       "sameAs": [{{ site.author.github | jsonify }}{% if site.author.google_scholar and site.author.google_scholar != '' %}, {{ site.author.google_scholar | jsonify }}{% endif %}]
     }
