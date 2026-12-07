@@ -16,6 +16,10 @@ Advisor: Prof. Qiaojuan Guo (Fujian Cancer Hospital)
 
 [View publications]({{ '/publications/' | relative_url }})
 
+## Patent Applications
+
+{% include patents.html %}
+
 ## Contact
 
 - [govern119@gmail.com](mailto:govern119@gmail.com)
