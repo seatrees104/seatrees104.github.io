@@ -1,18 +1,80 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
-<body><a class="skip" href="#content">Skip to content</a><header class="masthead"><div class="masthead-inner"><a class="brand" href="{{ '/' | relative_url }}">Jiawen Lu</a><nav aria-label="Main navigation">{% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}</nav></div></header>
-<div class="shell"><aside class="profile">
-  {% if site.author.photo and site.author.photo != "" %}<img class="portrait" src="{{ site.author.photo | relative_url }}" alt="{{ site.author.name | escape }}">{% endif %}
-  <h2>{{ site.author.name | escape }}</h2>
-  <p>{{ site.author.bio | escape }}</p>
-  <div class="profile-links">
-    <a href="{{ site.author.github }}">GitHub</a>
-    {% if site.author.email and site.author.email != "" %}<a href="mailto:{{ site.author.email }}">Email</a>{% endif %}
-    {% if site.author.google_scholar and site.author.google_scholar != "" %}<a href="{{ site.author.google_scholar }}">Google Scholar</a>{% endif %}
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.author.name | escape }}</a>
+      <nav aria-label="Main navigation">
+        {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>{% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="profile">
+      {% if site.author.photo and site.author.photo != "" %}
+      <img class="portrait" src="{{ site.author.photo | relative_url }}" alt="{{ site.author.name | escape }}">
+      {% endif %}
+      <div class="profile-body">
+        <h2 class="profile-name">{{ site.author.name | escape }}</h2>
+        <p class="profile-bio">{{ site.author.bio | escape }}</p>
+        <div class="profile-links">
+          {% if site.author.github and site.author.github != "" %}
+          <a class="profile-link" href="{{ site.author.github }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          {% endif %}
+          {% if site.author.email and site.author.email != "" %}
+          <a class="profile-link" href="mailto:{{ site.author.email }}">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M2 4l6 4.5L14 4"/></svg>
+            <span>Email</span>
+          </a>
+          {% endif %}
+          {% if site.author.google_scholar and site.author.google_scholar != "" %}
+          <a class="profile-link" href="{{ site.author.google_scholar }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2L1 6l7 4 7-4-7-4Z"/><path d="M3.5 7.5v4c0 1.2 2 2.5 4.5 2.5s4.5-1.3 4.5-2.5v-4"/></svg>
+            <span>Google Scholar</span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </aside>
+
+    <main id="content">{{ content }}</main>
   </div>
-</aside><main id="content">{{ content }}</main></div><footer><div>© {{ 'now' | date: '%Y' }} Jiawen Lu</div></footer></body></html>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>© {{ 'now' | date: '%Y' }} {{ site.author.name | escape }}</span>
+      <span class="footer-note">Fuzhou University &amp; Fujian Cancer Hospital</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-copy-bibtex]');
+      if (!button) return;
+      var block = button.closest('.bibtex-box');
+      var code = block && block.querySelector('code');
+      if (!code || !navigator.clipboard) return;
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        var original = button.textContent;
+        button.textContent = 'Copied';
+        button.setAttribute('data-copied', 'true');
+        window.setTimeout(function () {
+          button.textContent = original;
+          button.removeAttribute('data-copied');
+        }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>

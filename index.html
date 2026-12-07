@@ -2,24 +2,41 @@
 title: Home
 permalink: /
 ---
-<section aria-labelledby="about">
+<section class="home-section" aria-labelledby="about">
   <h1 id="about">About Me</h1>
-  <p>I am a second-year Ph.D. student in Electronic Information at the College of Computer and Data Science, Fuzhou University, jointly trained with Fujian Cancer Hospital, and advised by Prof. Qiaojuan Guo (Fujian Cancer Hospital).</p>
-  <p>My research focuses on medical image analysis, with particular interests in image segmentation, cross-center domain adaptation, and annotation-efficient learning. My current work emphasizes multi-center MRI analysis for radiotherapy planning.</p>
+  <div class="about-copy">
+    <p>I am a second-year Ph.D. student in Electronic Information at the College of Computer and Data Science, Fuzhou University, jointly trained with Fujian Cancer Hospital, and advised by Prof. Qiaojuan Guo (Fujian Cancer Hospital).</p>
+    <p>My research focuses on medical image analysis, with particular interests in image segmentation, cross-center domain adaptation, and annotation-efficient learning. My current work emphasizes multi-center MRI analysis for radiotherapy planning.</p>
+  </div>
 </section>
-<section>
-  <h2>News</h2>
-  <p class="news"><strong>2026:</strong> Our paper <em>PMCL</em> on source-free active adaptation for multi-center nasopharyngeal carcinoma MRI segmentation was accepted to <strong>MICCAI 2026</strong>.</p>
-  <p class="news"><strong>2026:</strong> Our work <em>GAHN</em> on multi-view cine CMR segmentation appeared at <strong>MICCAI 2026 Workshop (MWM)</strong>.</p>
+
+<section class="home-section" aria-labelledby="news">
+  <h2 id="news">News</h2>
+  <ul class="news-list">
+    <li class="news-item">
+      <span class="news-date">2026</span>
+      <span class="news-text">Our paper <em>PMCL</em> on source-free active adaptation for multi-center nasopharyngeal carcinoma MRI segmentation was accepted to <strong>MICCAI 2026</strong>.</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026</span>
+      <span class="news-text">Our work <em>GAHN</em> on multi-view cine CMR segmentation appeared at <strong>MICCAI 2026 Workshop (MWM)</strong>.</span>
+    </li>
+  </ul>
 </section>
-<section>
-  <h2>Selected Publications</h2>
-  {% assign pubs = site.publications | sort: 'order' %}
-  {% for pub in pubs %}{% if pub.selected %}{% include publication.html %}{% endif %}{% endfor %}
-  {% include author-note.html %}
-  <a href="{{ '/publications/' | relative_url }}">All publications</a>
+
+<section class="home-section" aria-labelledby="selected-publications">
+  <h2 id="selected-publications">Selected Publications</h2>
+  <div class="publication-list">
+    {% assign pubs = site.publications | sort: 'order' %}
+    {% for pub in pubs %}{% if pub.selected %}{% include publication.html %}{% endif %}{% endfor %}
+  </div>
+  <div class="section-footer">
+    {% include author-note.html %}
+    <a class="text-more-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+  </div>
 </section>
-<section aria-labelledby="patents">
+
+<section class="home-section" aria-labelledby="patents">
   <h2 id="patents">Patent</h2>
   {% include patents.html %}
 </section>

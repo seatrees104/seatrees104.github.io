@@ -4,9 +4,18 @@ permalink: /publications/
 ---
 <h1>Publications</h1>
 {% assign pubs = site.publications | sort: 'order' %}
+{% assign last_year = '' %}
 {% for pub in pubs %}
   {% assign this_year = pub.year %}
-  {% if this_year != last_year %}<h2>{{ this_year }}</h2>{% assign last_year = this_year %}{% endif %}
+  {% if this_year != last_year %}
+    {% if last_year != '' %}</div>{% endif %}
+    <h2 class="year-heading">{{ this_year }}</h2>
+    <div class="publication-list">
+    {% assign last_year = this_year %}
+  {% endif %}
   {% include publication.html %}
 {% endfor %}
-{% include author-note.html %}
+{% if last_year != '' %}</div>{% endif %}
+<div class="section-footer">
+  {% include author-note.html %}
+</div>
